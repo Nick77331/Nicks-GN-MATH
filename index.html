@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio North — Creative Design</title>
+  <style>
+    :root {
+      --ink: #18241f;
+      --muted: #69756e;
+      --paper: #f5f4ee;
+      --green: #b9ed69;
+      --line: rgba(24, 36, 31, .16);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, 90%); margin: auto; }
+
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-weight: 800; letter-spacing: -.06em; font-size: 1.3rem; }
+    nav { display: flex; gap: 30px; color: var(--muted); font-size: .92rem; }
+    nav a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--ink); color: white; padding: 11px 17px;
+      border-radius: 999px; font-size: .9rem;
+    }
+
+    .hero {
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 50px;
+      padding: 72px 0;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--muted); text-transform: uppercase; letter-spacing: .13em;
+      font-size: .72rem; font-weight: 700;
+    }
+    .dot { width: 8px; height: 8px; background: #77a92d; border-radius: 50%; }
+    h1 {
+      max-width: 660px; margin: 22px 0;
+      font-size: clamp(3.4rem, 8vw, 6.8rem);
+      line-height: .91; letter-spacing: -.085em;
+    }
+    h1 em { color: #6f9c35; font-style: normal; }
+    .intro { max-width: 460px; color: var(--muted); font-size: 1.05rem; }
+    .actions { display: flex; align-items: center; gap: 20px; margin-top: 30px; }
+    .button {
+      background: var(--green); padding: 14px 20px; border-radius: 999px;
+      font-weight: 700; transition: transform .2s;
+    }
+    .button:hover { transform: translateY(-3px); }
+    .text-link { font-weight: 650; }
+
+    .visual {
+      min-height: 410px; position: relative; overflow: hidden;
+      border-radius: 48% 48% 20px 20px; background: #d9e8c1;
+      display: grid; place-items: center;
+    }
+    .sun {
+      width: 245px; height: 245px; border-radius: 50%;
+      background: var(--green); position: absolute; top: 42px; right: 45px;
+    }
+    .shape {
+      width: 230px; height: 290px; position: absolute; bottom: -46px; left: 50%;
+      transform: translateX(-50%) rotate(8deg);
+      background: #263b30; border-radius: 48% 48% 12px 12px;
+    }
+    .shape::before, .shape::after {
+      content: ""; position: absolute; top: 74px; width: 58px; height: 10px;
+      border-radius: 10px; background: var(--green);
+    }
+    .shape::before { left: 40px; transform: rotate(-12deg); }
+    .shape::after { right: 40px; transform: rotate(12deg); }
+    .caption {
+      position: absolute; bottom: 23px; left: 23px; z-index: 2;
+      color: white; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
+    }
+
+    .ticker {
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: 20px 0; overflow: hidden; white-space: nowrap;
+      color: var(--muted); text-transform: uppercase; letter-spacing: .14em;
+      font-size: .75rem; font-weight: 700;
+    }
+    .ticker span { margin-right: 48px; }
+    .ticker b { color: #77a92d; margin-right: 8px; }
+
+    .section { padding: 90px 0; }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+    h2 { margin: 12px 0 0; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; letter-spacing: -.07em; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 38px; }
+    .card { padding: 25px; min-height: 220px; border: 1px solid var(--line); border-radius: 18px; }
+    .card-number { color: #71923b; font-size: .8rem; font-weight: 750; }
+    .card h3 { margin: 42px 0 8px; font-size: 1.35rem; letter-spacing: -.04em; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+    footer {
+      background: var(--ink); color: white; padding: 38px 0;
+    }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    footer p { color: #bac2bc; margin: 5px 0 0; font-size: .9rem; }
+
+    @media (max-width: 760px) {
+      nav { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 60px 0; }
+      .visual { min-height: 340px; }
+      .cards { grid-template-columns: 1fr; }
+      .section-top, .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#">north<span style="color:#71923b">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#approach">Approach</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Let’s talk ↗</a>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Independent creative studio</div>
+        <h1>Make room<br>for <em>better.</em></h1>
+        <p class="intro">
+          We help thoughtful brands find their point of view and turn it into
+          clear, memorable digital experiences.
+        </p>
+        <div class="actions">
+          <a class="button" href="#services">Explore what we do ↘</a>
+          <a class="text-link" href="#approach">Our approach</a>
+        </div>
+      </div>
+
+      <div class="visual" aria-label="Abstract green and charcoal illustration">
+        <div class="sun"></div>
+        <div class="shape"></div>
+        <div class="caption">Ideas with room to grow</div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="wrap">
+        <span><b>✳</b> Strategy</span><span><b>✳</b> Identity</span>
+        <span><b>✳</b> Digital</span><span><b>✳</b> Good collaborations</span>
+      </div>
+    </div>
+
+    <section class="section wrap" id="services">
+      <div class="section-top">
+        <div>
+          <div class="eyebrow">A small studio, a wide perspective</div>
+          <h2>Thoughtful by<br>design.</h2>
+        </div>
+        <p class="intro">From first idea to final detail, we make the complex feel simple.</p>
+      </div>
+
+      <div class="cards" id="approach">
+        <article class="card">
+          <div class="card-number">01 / FIND THE FOCUS</div>
+          <h3>Brand strategy</h3>
+          <p>Positioning, messaging, and a clear direction for what comes next.</p>
+        </article>
+        <article class="card">
+          <div class="card-number">02 / MAKE IT DISTINCT</div>
+          <h3>Visual identity</h3>
+          <p>Flexible visual systems with character, clarity, and staying power.</p>
+        </article>
+        <article class="card">
+          <div class="card-number">03 / BRING IT TO LIFE</div>
+          <h3>Digital experiences</h3>
+          <p>Responsive websites designed to feel intuitive on every screen.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap footer-row">
+      <div>
+        <a class="brand" href="#">north.</a>
+        <p>Independent by nature. Collaborative by design.</p>
+      </div>
+      <a class="button" href="mailto:hello@example.com">hello@example.com ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
